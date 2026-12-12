@@ -1,0 +1,172 @@
+{
+  "name": "json-to-ts",
+  "displayName": "JSON to TypeScript",
+  "description": "Convert JSON to TypeScript interfaces with one click. Supports nested objects, arrays, unions, and generates clean, typed code.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "typescript",
+    "interface",
+    "converter",
+    "type generation",
+    "code generation"
+  ],
+  "icon": "assets/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/json-to-ts"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/json-to-ts/issues"
+  },
+  "homepage": "https://github.com/yourusername/json-to-ts#readme",
+  "activationEvents": [
+    "onCommand:json-to-ts.convert",
+    "onCommand:json-to-ts.convertClipboard",
+    "onLanguage:json"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "json-to-ts.convert",
+        "title": "JSON to TypeScript: Convert Selection",
+        "category": "JSON to TypeScript"
+      },
+      {
+        "command": "json-to-ts.convertClipboard",
+        "title": "JSON to TypeScript: Convert from Clipboard",
+        "category": "JSON to TypeScript"
+      },
+      {
+        "command": "json-to-ts.convertFile",
+        "title": "JSON to TypeScript: Convert File",
+        "category": "JSON to TypeScript"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "json-to-ts.convert",
+          "when": "editorHasSelection && resourceLangId == json",
+          "group": "json-to-ts@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "json-to-ts.convertFile",
+          "when": "resourceExtname == .json",
+          "group": "json-to-ts@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "json-to-ts.convert",
+          "when": "editorHasSelection && resourceLangId == json"
+        },
+        {
+          "command": "json-to-ts.convertClipboard"
+        },
+        {
+          "command": "json-to-ts.convertFile"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "json-to-ts.convert",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorHasSelection && resourceLangId == json"
+      }
+    ],
+    "configuration": {
+      "title": "JSON to TypeScript",
+      "properties": {
+        "json-to-ts.interfacePrefix": {
+          "type": "string",
+          "default": "",
+          "description": "Prefix for generated interface names (e.g., 'I' for IUser)"
+        },
+        "json-to-ts.interfaceSuffix": {
+          "type": "string",
+          "default": "",
+          "description": "Suffix for generated interface names"
+        },
+        "json-to-ts.useTypeAlias": {
+          "type": "boolean",
+          "default": false,
+          "description": "Generate type aliases instead of interfaces"
+        },
+        "json-to-ts.optionalProperties": {
+          "type": "boolean",
+          "default": true,
+          "description": "Make all properties optional"
+        },
+        "json-to-ts.readonlyProperties": {
+          "type": "boolean",
+          "default": false,
+          "description": "Make all properties readonly"
+        },
+        "json-to-ts.sortKeys": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sort object keys alphabetically"
+        },
+        "json-to-ts.generateConstructors": {
+          "type": "boolean",
+          "default": false,
+          "description": "Generate constructor for classes (when using classes)"
+        },
+        "json-to-ts.useNullishCoalescing": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use ?? instead of || for defaults"
+        },
+        "json-to-ts.indentSize": {
+          "type": "number",
+          "default": 2,
+          "description": "Indentation spaces"
+        },
+        "json-to-ts.maxDepth": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum nesting depth"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0",
+    "@types/mocha": "^10.0.0",
+    "@types/glob": "^8.0.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "vsce": "^2.15.0",
+    "glob": "^10.0.0",
+    "mocha": "^10.0.0"
+  }
+}
